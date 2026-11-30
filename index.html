@@ -191,14 +191,17 @@ dialog::backdrop{background:rgba(21,17,38,.86)}
 .ig-more a:hover{color:var(--ink);border-color:var(--ink)}
 @media (max-width:900px){.ig-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* סמל זכוכית שמתנפץ לשם */
-.glass{position:relative;height:300vh;background:var(--paper)}
-.glass-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.glass{position:relative;height:360vh;background:var(--ink)}
+.glass-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--ink)}
 .glass-stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
 .glass-stage.ready canvas{opacity:1}
 .glass .g-sym{position:absolute;left:50%;top:50%;height:46vh;max-width:60vw;transform:translate(-50%,-50%);transition:opacity .4s}
 .glass-stage.ready .g-sym{opacity:0}
 .glass .g-word{position:absolute;z-index:2;opacity:0;height:auto;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.glass{height:auto;padding:clamp(60px,8vw,110px) var(--g)}.glass-stage{position:static;height:auto;display:grid;justify-items:center;gap:28px}.glass .g-sym{position:static;transform:none;height:160px}.glass .g-word{position:static;opacity:1;width:min(520px,80vw)}}
+.glass.nogl{height:auto;background:var(--paper);padding:clamp(60px,8vw,110px) var(--g)}
+.glass.nogl .glass-stage{position:static;height:auto;background:none;display:grid;justify-items:center;gap:28px}
+.glass.nogl .g-sym{position:static;transform:none;height:160px}
+.glass.nogl .g-word{position:static;opacity:1;width:min(520px,80vw)}
 /* אודות + קשר */
 .about{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--g);padding:clamp(80px,11vw,150px) var(--g)}
 .about h2,.contact .lbl{font-size:15px;color:var(--accent);font-weight:600}
@@ -766,10 +769,10 @@ if(!red)requestAnimationFrame(step);
 }
 </script>
 <script>
-(()=>{const sec=document.getElementById("glass"),st=document.getElementById("glassStage");
-if(!sec||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+(()=>{const sec=document.getElementById("glass"),st=document.getElementById("glassStage");if(!sec)return;
+if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches){sec.classList.add("nogl");return;}
 const io=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;io.disconnect();
- import("./assets/logo3d.js").then(m=>m.mount(sec,st,document.getElementById("glassWord"),"assets/symbol.svg","assets/wordmark.svg")).catch(()=>{});},{rootMargin:"900px"});io.observe(sec);})();
+ import("./assets/logo3d.js").then(m=>m.mount(sec,st,document.getElementById("glassWord"),"assets/symbol.svg","assets/wordmark.svg")).catch(()=>sec.classList.add("nogl"));},{rootMargin:"900px"});io.observe(sec);})();
 </script>
 </body>
 </html>
