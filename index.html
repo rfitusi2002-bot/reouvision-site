@@ -114,6 +114,31 @@ dialog[open]{animation:pop .35s cubic-bezier(.16,1,.3,1)}
 @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 @media (hover:none){.ph .play{opacity:1;width:44px;height:44px}}
 @media (prefers-reduced-motion:reduce){.lead .ph,.lead .lead-txt>*,.rise{clip-path:none!important;opacity:1!important;transform:none!important}}
+/* שירותים */
+.services{padding:clamp(80px,10vw,140px) var(--g);background:var(--paper)}
+.services h2{font-size:clamp(34px,4.6vw,64px)}
+.svc-sub{color:var(--mute);font-size:clamp(20px,2.1vw,28px);margin-top:12px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.5vw,40px);margin-top:clamp(36px,5vw,64px)}
+.svc h3{font-size:clamp(20px,1.7vw,24px);font-weight:700}
+.svc p{color:var(--mute);line-height:1.6;margin-top:10px}
+.svc ul{list-style:none;margin-top:14px}
+.svc li{padding:5px 0;line-height:1.5}
+.svc li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:#00A398;margin-inline-end:10px;vertical-align:middle}
+.svc .panel{margin-top:22px;aspect-ratio:6/5;border-radius:14px;background:var(--ink);display:grid;place-items:center}
+.svc .glyph{width:72%;height:auto}
+.svc .en{font-family:var(--en)}
+.svc:nth-child(2){transition-delay:.08s}.svc:nth-child(3){transition-delay:.16s}
+@media (max-width:860px){.svc-grid{grid-template-columns:1fr}}
+/* איך עובדים + המשפט על AI */
+.how-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,6vw,110px);align-items:center}
+.wh{font-weight:800;font-size:clamp(28px,2.9vw,46px);line-height:1.3;text-wrap:pretty}
+.wh .w{color:color-mix(in oklab,var(--ink) 30%,var(--paper));transition:color .16s ease}
+.wh .w.on{color:var(--ink)}
+.wh strong{font-weight:inherit}
+.wh strong .w.on,.wh .pick .w.on{color:var(--accent)}
+.wh .en{font-family:var(--en)}
+@media (max-width:860px){.how-grid{grid-template-columns:1fr}.how-steps{order:2}}
+@media (prefers-reduced-motion:reduce){.wh .w{color:var(--ink);transition:none}.wh strong .w,.wh .pick .w{color:var(--accent)}}
 .how{padding:clamp(80px,10vw,140px) var(--g) 0}
 .how h2{font-size:clamp(34px,4.6vw,64px);font-weight:800}
 .wa-float{position:fixed;left:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 14px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:15px;font-weight:700;box-shadow:0 6px 20px rgba(21,17,38,.28);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
@@ -417,6 +442,48 @@ footer.site .foot{margin-top:0}
   </div>
   <div class="reelctl"><button class="sound" id="sound" type="button" aria-pressed="false" aria-label="הפעלת סאונד" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span class="vh">סאונד</span></button><button class="replay" id="replay" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></svg><span id="replayLbl">נגן שוב</span></button></div>
  </section>
+<section class="services" id="services">
+  <h2 class="rv"><span><svg class="ol" viewBox="0 -800 6377 1040" style="--ar:6.1317" role="img" aria-label="שירותי עריכה." fill="currentColor"><path d="M6159 -610V-322C6159 -191 6086 -116 5953 -116C5870 -116 5811 -145 5778 -198C5940 -223 6045 -331 6045 -506C6045 -530 6043 -574 6041 -610H5879C5882 -570 5884 -530 5884 -504C5884 -372 5837 -307 5748 -292C5747 -301 5747 -312 5747 -322V-610H5585V-322C5585 -119 5725 13 5953 13C6180 13 6321 -119 6321 -322V-610ZM5304 -224 5467 -271V-610H5304ZM5019 0H5182V-378C5182 -530 5092 -610 4946 -610H4685V-485H4907C4984 -485 5019 -453 5019 -376ZM4435 0H4598V-610H4435ZM3739 12C3864 12 3923 -48 3923 -180V-340C3923 -389 3922 -438 3926 -485H4028C4106 -485 4140 -453 4140 -376V0H4303V-378C4303 -530 4214 -610 4068 -610H3654V-485H3763C3761 -461 3760 -426 3760 -403V-199C3760 -141 3738 -115 3696 -115C3686 -115 3677 -117 3664 -120L3656 2C3677 7 3703 12 3739 12ZM3393 -224 3556 -271V-610H3393ZM2855 -610V-394C2855 -258 2826 -184 2760 -148C2748 -191 2732 -241 2716 -289L2601 -610H2434L2608 -112L2457 -88L2448 39L2684 3C2929 -34 3018 -158 3018 -403V-610ZM2166 0H2329V-378C2329 -530 2239 -610 2093 -610H1832V-485H2054C2131 -485 2166 -453 2166 -376ZM1592 -224 1755 -271V-610H1592ZM1008 0H1147C1357 0 1490 -98 1490 -301C1490 -514 1363 -610 1147 -610H1018L1015 -485H1121C1262 -485 1324 -441 1324 -304C1324 -172 1258 -125 1121 -125H1011ZM755 0H918V-378C918 -530 828 -610 682 -610H342V-485H642C719 -485 755 -453 755 -376ZM342 0H505V-168C505 -232 505 -301 511 -360H348C343 -334 342 -287 342 -251ZM213 0V-157H57V0Z"/></svg></span></h2>
+  <p class="svc-sub rise">מחומר גלם לקובץ מוכן להעלאה.</p>
+  <div class="svc-grid">
+   <article class="svc rise">
+          <h3>עריכת סרטונים קצרים לרשתות</h3>
+          <p>רילס, טיקטוק ושורטס באורך שהפלטפורמה מבקשת, בפורמט אנכי, עם פתיח שמגיע ישר לנקודה.</p>
+          <ul>
+            <li>עריכה מקורית ב־<span class="en">9:16</span></li>
+            <li>כתוביות צרובות בעיצוב אחיד</li>
+            <li>גרסה מותאמת לכל פלטפורמה</li>
+          </ul>
+          <div class="panel">
+            <svg class="glyph" viewBox="0 0 240 200" role="img" aria-label="מסגרת אנכית 9:16"><rect x="92" y="18" width="92" height="164" rx="10" fill="none" stroke="#a99bf0" stroke-width="2" transform="translate(-18 0)"/><circle cx="120" cy="100" r="20" fill="#00a398"/><path transform="translate(117 92)" d="M0 1.2v13.6c0 .9 1 1.4 1.7.9l10.4-6.8c.6-.4.6-1.4 0-1.8L1.7.3C1 -.2 0 .3 0 1.2z" fill="#151126"/></svg>
+          </div>
+        </article>
+   <article class="svc rise">
+          <h3>עריכת סרטוני תדמית ומותג</h3>
+          <p>סרט שמציג עסק, מוצר או צוות: בחירת קטעים, קצב, מוזיקה, צבע וסאונד, ופתיח וסגיר עם הלוגו שלכם.</p>
+          <ul>
+            <li>מבנה וסיפור לפני החיתוך</li>
+            <li>מוזיקה, סאונד ותיקוני צבע</li>
+            <li>גרסה מלאה וגרסאות קצרות</li>
+          </ul>
+          <div class="panel">
+            <svg class="glyph" viewBox="0 0 240 200" role="img" aria-label="מסגרת רוחבית 16:9"><rect x="10" y="38" width="220" height="124" rx="10" fill="none" stroke="#a99bf0" stroke-width="2"/><circle cx="120" cy="100" r="20" fill="#00a398"/><path transform="translate(117 92)" d="M0 1.2v13.6c0 .9 1 1.4 1.7.9l10.4-6.8c.6-.4.6-1.4 0-1.8L1.7.3C1 -.2 0 .3 0 1.2z" fill="#151126"/></svg>
+          </div>
+        </article>
+   <article class="svc rise">
+          <h3>הוספת כתוביות ותמלול בעברית</h3>
+          <p>תמלול בכלי <span class="en" lang="en">AI</span>, ואחריו בדיקה ותיקון של כל שורה. קובץ <span class="en" lang="en">SRT</span> או כתוביות צרובות בסרטון.</p>
+          <ul>
+            <li>הגהה ידנית של שמות ומונחים</li>
+            <li>תמליל מלא כקובץ טקסט</li>
+            <li>עברית מימין לשמאל, בלי שבירות</li>
+          </ul>
+          <div class="panel">
+            <svg class="glyph" viewBox="0 0 240 200" role="img" aria-label="מסגרת עם גל קול ושתי שורות כתוביות"><rect x="10" y="38" width="220" height="124" rx="10" fill="none" stroke="#a99bf0" stroke-width="2"/><rect x="34" y="73.5" width="10" height="9" rx="2" fill="#00a398"/><rect x="49" y="67.5" width="10" height="21" rx="2" fill="#00a398"/><rect x="64" y="71.25" width="10" height="13.5" rx="2" fill="#00a398"/><rect x="79" y="63" width="10" height="30" rx="2" fill="#00a398"/><rect x="94" y="69.75" width="10" height="16.5" rx="2" fill="#00a398"/><rect x="109" y="66" width="10" height="24" rx="2" fill="#00a398"/><rect x="124" y="72.75" width="10" height="10.5" rx="2" fill="#00a398"/><rect x="139" y="69" width="10" height="18" rx="2" fill="#00a398"/><rect x="154" y="64.5" width="10" height="27" rx="2" fill="#00a398"/><rect x="169" y="72" width="10" height="12" rx="2" fill="#00a398"/><rect x="184" y="68.25" width="10" height="19.5" rx="2" fill="#00a398"/><rect x="199" y="74.25" width="10" height="7.5" rx="2" fill="#00a398"/><rect x="44" y="120" width="152" height="8" rx="4" fill="#f7f5fb"/><rect x="70" y="136" width="100" height="8" rx="4" fill="#f7f5fb"/></svg>
+          </div>
+        </article>
+  </div>
+ </section>
  <section id="work">
   <article class="lead">
    <button class="lead-frame card" data-i="0" aria-label="צפייה: המחרוזת"><span class="ph" style="--c:#6D53BE"><img src="https://i.ytimg.com/vi/8vFS-mGkumU/maxresdefault.jpg" alt="" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src='https://i.ytimg.com/vi/8vFS-mGkumU/hqdefault.jpg'}"><span class="play"></span></span></button>
@@ -459,6 +526,7 @@ footer.site .foot{margin-top:0}
  <section class="glass" id="glass" aria-label="ReouVisioN"><div class="glass-stage" id="glassStage"><img class="g-sym" src="assets/symbol.svg" alt=""><img class="g-word" id="glassWord" src="assets/wordmark.svg" alt="ReouVisioN"></div></section>
 
  <section class="how" id="how">
+ <div class="how-grid"><div class="how-steps">
   <h2 class="rv"><span><svg class="ol" viewBox="0 -800 7445 1040" style="--ar:7.1587" role="img" aria-label="איך עובדים יחד?" fill="currentColor"><path d="M7229 -241C7313 -286 7370 -365 7370 -471V-610H7208V-469C7208 -403 7189 -355 7152 -327C7131 -361 7102 -406 7088 -426L6947 -610H6758L6925 -395C6845 -348 6792 -272 6792 -169V0H6954V-171C6954 -233 6971 -279 7003 -308L7065 -211L7219 0H7408ZM6494 -224 6657 -271V-610H6494ZM6220 211H6382V-292C6382 -505 6248 -610 6031 -610H5885L5881 -485H6010C6151 -485 6220 -432 6220 -294ZM5394 -610V-394C5394 -258 5365 -184 5299 -148C5287 -191 5271 -241 5255 -289L5140 -610H4973L5147 -112L4996 -88L4987 39L5223 3C5468 -34 5557 -158 5557 -403V-610ZM4689 0H4852V-610H4689ZM4032 0H4598L4601 -125H4524C4521 -162 4521 -207 4521 -261V-378C4521 -523 4440 -610 4283 -610H4034L4031 -485H4239C4327 -485 4358 -454 4358 -368V-208C4358 -184 4360 -150 4362 -125H4032ZM3733 0H3896V-485H3982L3985 -610H3407V-485H3733ZM3167 -224 3330 -271V-610H3167ZM2449 0H3045V-378C3045 -530 2955 -610 2809 -610H2449ZM2612 -125V-485H2770C2847 -485 2882 -453 2882 -376V-125ZM1895 -224 2058 -271V-610H1895ZM1187 0H1350V-485H1497C1574 -485 1610 -453 1610 -376V0H1773V-378C1773 -530 1683 -610 1537 -610H1187ZM849 0H1012V-485H1098L1101 -610H523V-485H849ZM48 -679 58 -555C108 -579 162 -591 210 -591C279 -591 325 -571 325 -513C325 -474 299 -441 250 -390C191 -328 178 -293 178 -224V-214H309V-224C309 -260 314 -287 382 -352C458 -424 489 -471 489 -534C489 -653 396 -710 245 -710C179 -710 114 -700 48 -679ZM319 0V-144H166V0Z"/></svg></span></h2>
   <ol class="flow">
    <li class="rise">קודם מדברים: מה אתם רוצים להכין, מה כבר יש ומתי צריך את הסרטון.</li>
@@ -467,6 +535,9 @@ footer.site .foot{margin-top:0}
    <li class="rise">בסוף מקבלים קובץ מוכן לאן שהוא הולך: אתר, רשתות, הקרנה או שידור.</li>
   </ol>
   <a class="talk" href="#contact">לדבר עם ראובן על הפרויקט</a>
+ </div>
+ <p class="wh">עריכה היא רצף של החלטות: מה נשאר, מה יוצא ובאיזה סדר. כלי ה־<span class="en" lang="en">AI</span> מתמללים ומסמנים קטעים, <span class="pick">ואני בוחר</span> מה משרת את <strong>הסיפור</strong>. תוכן שנוצר ב־<span class="en" lang="en">AI</span> מסומן ככזה.</p>
+ </div>
  </section>
 
  <section class="contact" id="contact" aria-labelledby="contact-h">
@@ -623,6 +694,21 @@ if(reduce){fin()}else{
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.25});
 document.querySelectorAll(".rv,.lead,.rise").forEach(el=>io.observe(el));
+}
+/* ---- המשפט על AI: כל מילה מתמלאת בזמן הגלילה ---- */
+{
+const wh=document.querySelector(".wh");
+if(wh){
+ (function split(node){[...node.childNodes].forEach(n=>{
+  if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const s=document.createElement("span");s.className="w";s.textContent=t;f.append(s)});node.replaceChild(f,n)}
+  else if(n.nodeType===1&&n.classList.contains("en"))n.classList.add("w");else if(n.nodeType===1)split(n)})})(wh);
+ const words=wh.querySelectorAll(".w"),red=matchMedia("(prefers-reduced-motion: reduce)").matches;let last=-1;
+ const paint=()=>{const r=wh.getBoundingClientRect(),vh=innerHeight,st=vh*.85,en=vh*.45;
+  const t=Math.max(0,Math.min(1,(st-r.top)/Math.max(1,st-en+r.height)));
+  const k=red||innerHeight+scrollY>=document.documentElement.scrollHeight-2?words.length:Math.round(t*words.length);
+  if(k===last)return;last=k;words.forEach((w,i)=>w.classList.toggle("on",i<k))};
+ addEventListener("scroll",paint,{passive:true});addEventListener("resize",paint);paint();
+}
 }
 /* ---- קשר: כל להב בסמל הוא ערוץ ---- */
 {
