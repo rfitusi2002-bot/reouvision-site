@@ -113,8 +113,8 @@ dialog::backdrop{background:rgba(21,17,38,.86)}
 
 
 .ig-more{display:flex;gap:20px;margin-top:28px;font-size:15px}
-.ig-more a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
-.ig-more a:hover{color:var(--ink);border-color:var(--ink)}
+.ig-more a{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:6px}
+.ig-more a:hover{color:var(--ink);text-decoration-color:currentColor}
 /* סמל זכוכית שמתנפץ לשם */
 .glass{position:relative;height:280vh;background:var(--ink)}
 @media (max-width:760px){.glass{height:200vh}}
@@ -179,7 +179,7 @@ dialog::backdrop{background:rgba(21,17,38,.86)}
 .legend a.on,.legend a:hover{border-color:var(--accent)}
 .legend a[data-k=wa]{border-color:var(--green-l)}
 .contact .foot{text-align:right}
-@media (max-width:760px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:520px){.legend{grid-template-columns:1fr}}
 .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
 .links a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid #3A3158;border-radius:999px;text-decoration:none;font-size:17px}
 .links a:hover{border-color:#A99BF0}
@@ -272,7 +272,7 @@ dialog::backdrop{background:rgba(21,17,38,.86)}
 .wmore[hidden]{display:none}
 #work .more-b{display:flex;width:fit-content;margin:clamp(32px,4vw,48px) auto 0}
 .qlink{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:clamp(40px,5vw,64px);padding:clamp(22px,2.6vw,32px) clamp(22px,3vw,40px);border:1.5px solid var(--line-dark);border-radius:14px;color:#fff;text-decoration:none;transition:border-color .25s,background-color .25s}
-.qlink b{display:block;font-size:clamp(22px,2.2vw,30px);font-weight:800;margin-bottom:6px}
+.qlink b{display:block;font-size:clamp(24px,2.4vw,32px);margin-bottom:10px}
 .qlink span:first-child{font-size:17px;color:var(--mute)}
 .qlink .go{font-weight:700;color:var(--green);font-size:18px}
 .qlink:hover{border-color:var(--green);background:rgba(0,163,152,.08)}
@@ -280,7 +280,7 @@ dialog::backdrop{background:rgba(21,17,38,.86)}
 .wfoot p{font-size:17px;color:var(--mute);max-width:46ch}
 .ig-follow span{font-weight:400;opacity:.75}
 #work .ig-more{margin-top:0}
-#work .ig-more a:hover{color:#fff;border-color:#fff}
+#work .ig-more a:hover{color:#fff;text-decoration-color:currentColor}
 @media (max-width:760px){.wrow{flex-wrap:wrap}.slot.w{flex-basis:100%}}
 .wa-float{visibility:hidden}
 .wa-float.on{visibility:visible}
@@ -336,7 +336,7 @@ footer.site{background:var(--ink);color:#fff;padding:64px var(--g) 40px}
 .closing-top .logo-full{width:min(440px,100%);height:auto}
 .closing-top .logo-white{display:none;width:200px;height:auto}
 .closing-bottom{margin-top:56px;padding-top:24px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;color:#CFC8EE;font-size:14px}
-.closing-bottom a{color:var(--lilac);text-decoration:underline;text-underline-offset:6px}
+.closing-bottom a{display:inline-flex;align-items:center;min-height:44px;color:var(--lilac);text-decoration:underline;text-underline-offset:6px}
 .closing-bottom a:hover{color:#fff}
 @media (max-width:720px){.closing-top .logo-full{display:none}.closing-top .logo-white{display:block}}
 .match{margin-top:clamp(60px,8vw,110px)}
@@ -402,7 +402,7 @@ footer.site{background:var(--ink);color:#fff;padding:64px var(--g) 40px}
   <div class="wgrid" id="wgrid"></div>
   <div class="wgrid wmore" id="wmore" hidden></div>
   <button class="btn more-b" id="moreB" type="button" aria-expanded="false" aria-controls="wmore">גלו עוד עבודות</button>
-  <a class="qlink rv" href="#reel"><span><b>לא יודעים מאיפה להתחיל?</b>ארבע שאלות קצרות, ואגיד לכם איזה סרטון מתאים לכם.</span><span class="go" aria-hidden="true">לשאלון ←</span></a>
+  <a class="qlink rv" href="#reel"><span><b aria-label="לא יודעים מאיפה להתחיל?"><svg class="ol" viewBox="0 -800 12103 1040" style="--ar:11.6375" role="img" aria-label="לא יודעים מאיפה להתחיל?" fill="currentColor"><path d="M11695 0H11862L12073 -481V-610H11751V-756H11588V-485H11911ZM11342 -241C11426 -286 11483 -365 11483 -471V-610H11321V-469C11321 -403 11302 -355 11265 -327C11244 -361 11215 -406 11201 -426L11060 -610H10871L11038 -395C10958 -348 10905 -272 10905 -169V0H11067V-171C11067 -233 11084 -279 11116 -308L11178 -211L11332 0H11521ZM10352 -224 10515 -271V-610H10352ZM10051 0H10214V-610H10051ZM9711 0H9874V-485H9960L9963 -610H9385V-485H9711ZM9153 -610V-394C9153 -258 9124 -184 9058 -148C9046 -191 9030 -241 9014 -289L8899 -610H8732L8906 -112L8755 -88L8746 39L8982 3C9227 -34 9316 -158 9316 -403V-610ZM8458 -224 8621 -271V-610H8458ZM7740 0H8336V-378C8336 -530 8246 -610 8100 -610H7740ZM7903 -125V-485H8061C8138 -485 8173 -453 8173 -376V-125ZM7110 9C7279 9 7375 -80 7375 -305C7375 -516 7300 -622 7128 -622C7019 -622 6955 -555 6930 -489H6928C6923 -531 6913 -571 6899 -610H6739C6767 -534 6789 -408 6780 -317L6750 0H6912L6940 -290C6953 -430 6999 -495 7091 -495C7174 -495 7212 -440 7212 -299C7212 -159 7178 -120 7088 -120C7072 -120 7059 -122 7045 -126L7038 3C7063 7 7090 9 7110 9ZM6487 -241C6571 -286 6628 -365 6628 -471V-610H6466V-469C6466 -403 6447 -355 6410 -327C6389 -361 6360 -406 6346 -426L6205 -610H6016L6183 -395C6103 -348 6050 -272 6050 -169V0H6212V-171C6212 -233 6229 -279 6261 -308L6323 -211L6477 0H6666ZM5752 -224 5915 -271V-610H5752ZM5332 -212 5326 -329C5315 -327 5307 -327 5302 -327C5237 -327 5212 -369 5212 -411C5212 -463 5256 -497 5331 -497C5437 -497 5486 -420 5486 -309C5486 -129 5352 -125 5292 -125H5108L5104 0H5312C5537 0 5650 -117 5650 -302C5650 -495 5525 -622 5330 -622C5158 -622 5050 -530 5050 -402C5050 -293 5123 -208 5277 -208C5294 -208 5314 -209 5332 -212ZM4794 0H4957V-378C4957 -530 4867 -610 4721 -610H4381V-485H4681C4758 -485 4794 -453 4794 -376ZM4381 0H4544V-168C4544 -232 4544 -301 4550 -360H4387C4382 -334 4381 -287 4381 -251ZM3646 0H3813L4024 -481V-610H3702V-756H3539V-485H3862ZM3288 0H3451V-378C3451 -530 3361 -610 3215 -610H2875V-485H3175C3252 -485 3288 -453 3288 -376ZM2875 0H3038V-168C3038 -232 3038 -301 3044 -360H2881C2876 -334 2875 -287 2875 -251ZM2181 12C2306 12 2365 -48 2365 -180V-340C2365 -389 2364 -438 2368 -485H2470C2548 -485 2582 -453 2582 -376V0H2745V-378C2745 -530 2656 -610 2510 -610H2096V-485H2205C2203 -461 2202 -426 2202 -403V-199C2202 -141 2180 -115 2138 -115C2128 -115 2119 -117 2106 -120L2098 2C2119 7 2145 12 2181 12ZM1418 0H1581V-485H1728C1805 -485 1841 -453 1841 -376V0H2004V-378C2004 -530 1914 -610 1768 -610H1418ZM1119 -224 1282 -271V-610H1119ZM647 0H814L1025 -481V-610H703V-756H540V-485H863ZM48 -679 58 -555C108 -579 162 -591 210 -591C279 -591 325 -571 325 -513C325 -474 299 -441 250 -390C191 -328 178 -293 178 -224V-214H309V-224C309 -260 314 -287 382 -352C458 -424 489 -471 489 -534C489 -653 396 -710 245 -710C179 -710 114 -700 48 -679ZM319 0V-144H166V0Z"/></svg></b>ארבע שאלות קצרות, ואגיד לכם איזה סרטון מתאים לכם.</span><span class="go" aria-hidden="true">לשאלון ←</span></a>
   <div class="wfoot rv"><p>את רוב העבודה השוטפת אני מעלה לאינסטגרם: כלים, בדיקות והחלטות מחדר העריכה.</p><a class="ig-follow" href="https://www.instagram.com/reouvision/" target="_blank" rel="noopener">עקבו באינסטגרם <span dir="ltr">@reouvision</span></a><p class="ig-more"><a href="https://www.youtube.com/@rfitusi2002ify" target="_blank" rel="noopener">יוטיוב</a><a href="https://www.linkedin.com/in/reouvision" target="_blank" rel="noopener">לינקדאין</a><a href="https://www.facebook.com/635214859683911" target="_blank" rel="noopener">פייסבוק</a></p></div>
  <div class="worked rv-in">
    <h2 class="wlbl" id="worked-h">עבדתי עם</h2>
@@ -511,7 +511,7 @@ $("wgrid").innerHTML=ROWS.slice(0,2).map(row).join("");
 $("wmore").innerHTML=ROWS.slice(2).map(row).join("");
 $("wmore").addEventListener("click",e=>{const b=e.target.closest(".vf");if(b&&b.dataset.i)open(+b.dataset.i)});
 $("moreB").addEventListener("click",function(){const m=$("wmore"),o=m.hidden;m.hidden=!o;this.setAttribute("aria-expanded",o);this.textContent=o?"הסתרת העבודות הנוספות":"גלו עוד עבודות"});
-("click",e=>{const b=e.target.closest(".vf");if(b)open(+b.dataset.i)});
+$("wgrid").addEventListener("click",e=>{const b=e.target.closest(".vf");if(b&&b.dataset.i)open(+b.dataset.i)});
 
 const dlg=$("dlg");
 const open=i=>{const w=works[i];
