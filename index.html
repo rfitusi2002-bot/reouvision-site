@@ -511,7 +511,7 @@ $("wgrid").innerHTML=ROWS.slice(0,2).map(row).join("");
 $("wmore").innerHTML=ROWS.slice(2).map(row).join("");
 $("wmore").addEventListener("click",e=>{const b=e.target.closest(".vf");if(b&&b.dataset.i)open(+b.dataset.i)});
 $("moreB").addEventListener("click",function(){const m=$("wmore"),o=m.hidden;m.hidden=!o;this.setAttribute("aria-expanded",o);this.textContent=o?"הסתרת העבודות הנוספות":"גלו עוד עבודות"});
-("click",e=>{const b=e.target.closest(".vf");if(b)open(+b.dataset.i)});
+$("wgrid").addEventListener("click",e=>{const b=e.target.closest(".vf");if(b)open(+b.dataset.i)});
 
 const dlg=$("dlg");
 const open=i=>{const w=works[i];
